@@ -1,0 +1,6 @@
+name: astrbot_plugin_ohayo
+display_name: Ohayo 早安
+desc: AyaBot 早安功能迁移版，支持定时推送、Lolipic 占位符与好友手动触发。
+version: v0.1.0
+author: AyaBot Migration
+repo: https://github.com/AstrBotDevs/AstrBot

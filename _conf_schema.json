@@ -1,0 +1,76 @@
+{
+  "cron_expression": {
+    "description": "定时推送的 Cron 表达式（支持 6 个字段：秒 分 时 日 月 周）",
+    "type": "string",
+    "default": "0 0 7 * * *"
+  },
+  "targets": {
+    "description": "接收早安消息的 unified_msg_origin 列表，可在末尾附加消息数据集类型（default/kirisame/pcr），缺省或其他值时回退 default",
+    "type": "list",
+    "default": [],
+    "hint": "示例：qq:GroupMessage:123456789 或 qq:GroupMessage:123456789:pcr",
+    "items": {
+      "type": "string"
+    }
+  },
+  "manual_trigger_whitelist": {
+    "description": "允许私聊触发“ohayo”的好友 ID 列表",
+    "type": "list",
+    "default": [
+      "283742306"
+    ]
+  },
+  "api_base": {
+    "description": "Lolipic 占位符调用的 API 地址",
+    "type": "string",
+    "default": "https://api.lolicon.app/setu/v2"
+  },
+  "request_timeout": {
+    "description": "HTTP 超时时间（秒）",
+    "type": "int",
+    "default": 10
+  },
+  "fetch_retry_count": {
+    "description": "获取 Lolipic 图片失败时的重试次数",
+    "type": "int",
+    "default": 2
+  },
+  "send_retry_count": {
+    "description": "消息发送失败时的重试次数",
+    "type": "int",
+    "default": 2
+  },
+  "message_sets": {
+    "description": "自定义消息集合列表，每个集合包含名称与若干条目",
+    "type": "list",
+    "default": [],
+    "items": {
+      "type": "object",
+      "items": {
+        "name": {
+          "description": "集合名称（例如 custom1）",
+          "type": "string"
+        },
+        "entries": {
+          "description": "该集合的消息条目",
+          "type": "list",
+          "default": [],
+          "items": {
+            "type": "object",
+            "items": {
+              "text": {
+                "description": "消息正文，可包含 Pic(...) / Lolipic 等占位符",
+                "type": "string"
+              },
+              "weight": {
+                "description": "权重，越大被选中的概率越高",
+                "type": "int",
+                "default": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
